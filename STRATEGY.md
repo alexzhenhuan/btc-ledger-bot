@@ -75,3 +75,22 @@ robustness across up, down and flat regimes rather than for the best
 practice-window number: the highest practice score found in testing (a
 static buy-and-hold at 1.0544) was rejected because it falls to 0.9340 on
 the reversed window.
+
+## Verified with the kit's own grader (2026-12-10)
+
+The kit CLI's local grade (`grade-local`, the same dev data the server
+regrades on) reproduces the simulator exactly:
+
+- Score **1.0504 BTC** (final 1.0713 BTC, worst drawdown 1.9513%, 3 trades:
+  one buy each into ETH, SOL and RAY), 0 of 864 decisions rejected, fees
+  0.00618 BTC, "bar met".
+- A second L1 regrade reproduced the action log byte for byte
+  (`action_log_sha256 a557f096…`), so the bot is fully deterministic; the
+  result hash will differ on the server only because its grader runs a
+  different Node version — the score is what matters.
+
+A re-run of the full EMA sweep on 2026-12-10 confirmed the parameters:
+faster/shorter variants (e.g. EMA 8/26 with no confirmation) score a little
+higher on the practice window (1.0574) but fall to 0.9262 on the reversed
+window, against 0.9724 for the chosen 12/26 with 0.30% confirmation — so
+the chosen parameters stand.
